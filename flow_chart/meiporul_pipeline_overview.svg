@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<rect width="2560" height="1440" fill="#f6f8fb"/>
+<style>text{font-family:"DejaVu Sans",Arial,sans-serif}</style>
+<text x="1280" y="52" font-size="48" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">MEIPORUL · BILINGUAL NEWS SYSTEM ARCHITECTURE</text>
+<rect x="65" y="140" width="770" height="195" rx="18" fill="#edf5fb" stroke="#4d7593" stroke-width="4"/>
+<text x="450" y="237" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">NEWS SOURCES</text>
+<rect x="895" y="140" width="770" height="195" rx="18" fill="#edf5fb" stroke="#4d7593" stroke-width="4"/>
+<text x="1280" y="237" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">SCHEDULER AND QUEUE</text>
+<rect x="1725" y="140" width="770" height="195" rx="18" fill="#edf5fb" stroke="#4d7593" stroke-width="4"/>
+<text x="2110" y="237" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">FETCH, EXTRACT, VALIDATE</text>
+<rect x="65" y="430" width="770" height="195" rx="18" fill="#f2effa" stroke="#74629b" stroke-width="4"/>
+<text x="450" y="527" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">EVENT CLUSTERING</text>
+<rect x="895" y="430" width="770" height="195" rx="18" fill="#f2effa" stroke="#74629b" stroke-width="4"/>
+<text x="1280" y="527" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">SEMANTIC EMBEDDINGS</text>
+<rect x="1725" y="430" width="770" height="195" rx="18" fill="#f2effa" stroke="#74629b" stroke-width="4"/>
+<text x="2110" y="527" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">BILINGUAL NER</text>
+<rect x="65" y="720" width="770" height="195" rx="18" fill="#edf6f0" stroke="#4e7d61" stroke-width="4"/>
+<text x="450" y="817" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">TOPIC CLASSIFICATION</text>
+<rect x="895" y="720" width="770" height="195" rx="18" fill="#edf6f0" stroke="#4e7d61" stroke-width="4"/>
+<text x="1280" y="817" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">ARTICLE AND EVENT SUMMARIES</text>
+<rect x="1725" y="720" width="770" height="195" rx="18" fill="#edf6f0" stroke="#4e7d61" stroke-width="4"/>
+<text x="2110" y="817" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">PERSISTENCE AND EXPORT</text>
+<rect x="65" y="1010" width="770" height="195" rx="18" fill="#fff4e5" stroke="#a87532" stroke-width="4"/>
+<text x="450" y="1107" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">OPERATE AND DEPLOY</text>
+<rect x="895" y="1010" width="770" height="195" rx="18" fill="#fff4e5" stroke="#a87532" stroke-width="4"/>
+<text x="1280" y="1107" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">NEXT.JS READER</text>
+<rect x="1725" y="1010" width="770" height="195" rx="18" fill="#fff4e5" stroke="#a87532" stroke-width="4"/>
+<text x="2110" y="1107" font-size="36" fill="#23313c" text-anchor="middle" dominant-baseline="middle" font-weight="700">FASTAPI EVENT API</text>
+<polyline points="843,237 887,237" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="887,237 868,225 868,249" fill="#23313c"/>
+<polyline points="1673,237 1717,237" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1717,237 1698,225 1698,249" fill="#23313c"/>
+<polyline points="1717,527 1673,527" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1673,527 1692,515 1692,539" fill="#23313c"/>
+<polyline points="887,527 843,527" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="843,527 862,515 862,539" fill="#23313c"/>
+<polyline points="843,817 887,817" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="887,817 868,805 868,829" fill="#23313c"/>
+<polyline points="1673,817 1717,817" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1717,817 1698,805 1698,829" fill="#23313c"/>
+<polyline points="1717,1107 1673,1107" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1673,1107 1692,1095 1692,1119" fill="#23313c"/>
+<polyline points="887,1107 843,1107" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="843,1107 862,1095 862,1119" fill="#23313c"/>
+<polyline points="2110,343 2110,422" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="2110,422 2098,403 2122,403" fill="#23313c"/>
+<polyline points="450,633 450,712" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="450,712 438,693 462,693" fill="#23313c"/>
+<polyline points="2110,923 2110,1002" fill="none" stroke="#23313c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="2110,1002 2098,983 2122,983" fill="#23313c"/>
+</svg>
