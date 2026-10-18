@@ -8,6 +8,7 @@ than failing the API.
 """
 
 import hashlib
+import html
 import logging
 import os
 import re
@@ -59,6 +60,22 @@ def article_body(article):
 
 def _clean_text(text):
     return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def clean_summary_point(text):
+    """Remove embedded links and obvious encoding-noise from summary text."""
+    point = html.unescape(str(text or ""))
+    # Keep human-readable link labels, then remove bare URLs. If the label is
+    # itself a URL, the second pass removes that too.
+    point = re.sub(r"\[([^\]]+)\]\((?:https?://|www\.)[^)]+\)", r"\1", point, flags=re.IGNORECASE)
+    point = re.sub(r"(?:https?://|www\.)[^\s<>\])}]+|\bt\.co/[^\s<>\])}]+", "", point, flags=re.IGNORECASE)
+    # Repeated question marks are usually broken character encoding in scraped
+    # embeds; preserve ordinary question punctuation.
+    point = re.sub(r"[?？]{3,}", " ", point)
+    point = re.sub(r"\[\s*\]|\(\s*\)", " ", point)
+    point = re.sub(r"\s+([,.;:])", r"\1", point)
+    point = re.sub(r"[,;:]{2,}", " ", point)
+    return _clean_text(point).strip(" \t-–—,;:")
 
 
 def _load_model():
@@ -355,6 +372,9 @@ def summarize_event_bullets(articles, language, max_bullets=MAX_BULLETS):
                 chunk_summary = _generate(_summary_prompt(chunk, language, article.title or ""))
                 if chunk_summary and _matches_language(chunk_summary, language):
                     for point in _split_sentences(chunk_summary):
+                        point = clean_summary_point(point)
+                        if not point:
+                            continue
                         if not _grounded_in_source(point, chunk):
                             logger.warning("Discarding weakly grounded %s summary point", language)
                             continue
@@ -432,7 +452,8 @@ def merge_article_bullets(articles, language, max_bullets=MAX_BULLETS):
                 raw = json.loads(raw)
             except (TypeError, ValueError):
                 raw = [raw]
-        points = [ _clean_text(point) for point in (raw or []) if _clean_text(point) ]
+        points = [clean_summary_point(point) for point in (raw or [])]
+        points = [point for point in points if point]
         if points:
             per_article.append(points)
 
@@ -464,14 +485,16 @@ def extractive_summary_bullets(articles, language, max_sentences=4):
         body = article_body(article)
         parts = re.split(r"(?<=[.!?।])\s+", body)
         for part in parts:
-            sentence = _clean_text(part)
+            sentence = clean_summary_point(part)
             key = re.sub(r"[^\w\u0B80-\u0BFF]", "", sentence.casefold())
             if len(sentence) >= 45 and key not in seen:
                 seen.add(key)
                 score = min(len(sentence), 260) - max(0, len(sentence) - 320)
                 candidates.append((score, sentence))
     if not candidates:
-        fallback = next((article_body(article) for article in articles if article_body(article)), "")
+        fallback = clean_summary_point(
+            next((article_body(article) for article in articles if article_body(article)), "")
+        )
         return [fallback[:280].rsplit(" ", 1)[0]] if fallback else []
     candidates.sort(key=lambda item: item[0], reverse=True)
     return [sentence for _, sentence in candidates[:max_sentences]]

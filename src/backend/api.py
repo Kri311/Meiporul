@@ -21,7 +21,11 @@ from backend.semantic_processing.clustering_service import (
     CLUSTER_MAX_GAP_DAYS,
     event_pair_is_compatible,
 )
-from backend.summarization.common import extractive_summary_bullets, get_model_status as get_summarizer_model_status
+from backend.summarization.common import (
+    clean_summary_point,
+    extractive_summary_bullets,
+    get_model_status as get_summarizer_model_status,
+)
 
 app = FastAPI()
 
@@ -151,7 +155,7 @@ def _stored_summary(owner, articles, language):
     field = "summary_ta_bullets" if language == "ta" else "summary_en_bullets"
     bullets = getattr(owner, field, None) if owner is not None else None
     if isinstance(bullets, list) and bullets:
-        return [str(bullet) for bullet in bullets if bullet]
+        return [point for point in (clean_summary_point(bullet) for bullet in bullets) if point]
     return extractive_summary_bullets(articles, language, max_sentences=8)
 
 
