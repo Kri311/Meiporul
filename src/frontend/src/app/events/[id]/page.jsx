@@ -14,6 +14,17 @@ const ENTITY_CATEGORIES = ['people', 'organizations', 'locations', 'events', 'da
 
 const EVENT_REFRESH_INTERVAL_MS = 60 * 1000;
 
+function formatArticleDate(value, lang) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat(lang === "ta" ? "ta-IN" : "en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Kolkata",
+  }).format(date);
+}
+
 export default function EventPage(props) {
   const params = use(props.params);
   const searchParams = use(props.searchParams);
@@ -212,7 +223,7 @@ export default function EventPage(props) {
                       <div style={{ display: 'flex', gap: '12px', marginTop: '8px', fontSize: '0.85rem', color: 'var(--muted)', alignItems: 'center' }}>
                         <span style={{ fontWeight: '600' }}>{article.source_id}</span>
                         <span style={{ fontWeight: 'normal' }}>•</span>
-                        <span style={{ fontWeight: 'normal' }}>{article.published_at ? new Date(article.published_at).toLocaleString(lang === 'ta' ? 'ta-IN' : 'en-IN') : ''}</span>
+                        <span style={{ fontWeight: 'normal' }}>{formatArticleDate(article.published_at, lang)}</span>
                         <span style={{ fontWeight: 'normal' }}>•</span>
                         <span>{article.read_time || '3m'}{lang === 'ta' ? ' வாசிப்பு' : ' read'}</span>
                       </div>
