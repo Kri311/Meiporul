@@ -1,5 +1,10 @@
 # Model and pipeline evaluation
 
+The current saved scorecard and comparison caveats are in
+[`../docs/model_evaluation_and_comparison.md`](../docs/model_evaluation_and_comparison.md).
+It separates measured results from missing fallback/experimental evaluations;
+read each result together with its label source and support.
+
 Evaluation outputs are written under `src/backend/evaluation/results/` as
 appropriate CSV, JSON, and PNG artifacts. Use reviewed human labels as the
 gold answer key. Automatically generated NER/topic labels are weak supervision

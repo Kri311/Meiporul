@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2200" viewBox="0 0 2000 2200">
+<rect width="2000" height="2200" fill="#f7f5ef"/>
+<rect x="52" y="34" width="1896" height="98" rx="14" fill="#ffffff" stroke="#172321" stroke-width="2"/>
+<text x="558" y="87" font-family="DejaVu Sans" font-size="39" fill="#172321" font-weight="bold">MEIPORUL — BILINGUAL NEWS PIPELINE</text>
+<text x="489" y="119" font-family="DejaVu Sans" font-size="23" fill="#607068">From English / Tamil feed collection to persisted event summaries and the Next.js reader</text>
+<rect x="52" y="153" width="1896" height="44" rx="7" fill="#172321" stroke="#172321" stroke-width="1"/>
+<text x="70" y="185" font-family="DejaVu Sans" font-size="25" fill="#fffefa" font-weight="bold">PHASE 1  ·  COLLECT AND PREPARE</text>
+<text x="1656" y="182" font-family="DejaVu Sans" font-size="18" fill="#d5e0d8">RSS → clean article records</text>
+<rect x="52" y="198" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="52" y="198" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="72" y="245" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">1  ·  NEWS SOURCES</text>
+<rect x="509" y="215" width="137" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="522" y="237" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">INGESTION</text>
+<circle cx="80" cy="283" r="4" fill="#285a46"/>
+<text x="94" y="291" font-family="DejaVu Sans" font-size="21" fill="#34423b">Configured RSS and Google News feeds cover</text>
+<text x="94" y="318" font-family="DejaVu Sans" font-size="21" fill="#34423b">English and Tamil outlets.</text>
+<circle cx="80" cy="348" r="4" fill="#285a46"/>
+<text x="94" y="356" font-family="DejaVu Sans" font-size="21" fill="#34423b">Collect title, URL, outlet, publication time, feed</text>
+<text x="94" y="383" font-family="DejaVu Sans" font-size="21" fill="#34423b">text and image metadata.</text>
+<circle cx="80" cy="413" r="4" fill="#285a46"/>
+<text x="94" y="421" font-family="DejaVu Sans" font-size="21" fill="#34423b">The recurring ingest job discovers new and</text>
+<text x="94" y="448" font-family="DejaVu Sans" font-size="21" fill="#34423b">updated stories.</text>
+<rect x="695" y="198" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="695" y="198" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="715" y="245" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">2  ·  FETCH AND VALIDATE</text>
+<rect x="1152" y="215" width="137" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="1165" y="237" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">INGESTION</text>
+<circle cx="723" cy="283" r="4" fill="#285a46"/>
+<text x="737" y="291" font-family="DejaVu Sans" font-size="21" fill="#34423b">Trafilatura extracts publisher pages; RSS text is</text>
+<text x="737" y="318" font-family="DejaVu Sans" font-size="21" fill="#34423b">the fallback.</text>
+<circle cx="723" cy="348" r="4" fill="#285a46"/>
+<text x="737" y="356" font-family="DejaVu Sans" font-size="21" fill="#34423b">Apply freshness, URL/content deduplication,</text>
+<text x="737" y="383" font-family="DejaVu Sans" font-size="21" fill="#34423b">title/page and body quality checks.</text>
+<circle cx="723" cy="413" r="4" fill="#285a46"/>
+<text x="737" y="421" font-family="DejaVu Sans" font-size="21" fill="#34423b">Choose a relevant lead image and reject generic</text>
+<text x="737" y="448" font-family="DejaVu Sans" font-size="21" fill="#34423b">feed artwork.</text>
+<rect x="1338" y="198" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="1338" y="198" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="1358" y="245" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">3  ·  CLEAN AND STORE</text>
+<rect x="1795" y="215" width="137" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="1808" y="237" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">INGESTION</text>
+<circle cx="1366" cy="283" r="4" fill="#285a46"/>
+<text x="1380" y="291" font-family="DejaVu Sans" font-size="21" fill="#34423b">Remove HTML, repeated headlines, publisher</text>
+<text x="1380" y="318" font-family="DejaVu Sans" font-size="21" fill="#34423b">boilerplate and broken fragments.</text>
+<circle cx="1366" cy="348" r="4" fill="#285a46"/>
+<text x="1380" y="356" font-family="DejaVu Sans" font-size="21" fill="#34423b">Normalize language, title, body, dateline and</text>
+<text x="1380" y="383" font-family="DejaVu Sans" font-size="21" fill="#34423b">source identity.</text>
+<circle cx="1366" cy="413" r="4" fill="#285a46"/>
+<text x="1380" y="421" font-family="DejaVu Sans" font-size="21" fill="#34423b">Persist canonical articles in PostgreSQL; rebuild</text>
+<text x="1380" y="448" font-family="DejaVu Sans" font-size="21" fill="#34423b">the CSV export from the database.</text>
+<polyline points="665,348 690,348" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="690,348 675,338 675,358" fill="#285a46"/>
+<polyline points="1308,348 1333,348" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1333,348 1318,338 1318,358" fill="#285a46"/>
+<rect x="52" y="528" width="1896" height="44" rx="7" fill="#172321" stroke="#172321" stroke-width="1"/>
+<text x="70" y="560" font-family="DejaVu Sans" font-size="25" fill="#fffefa" font-weight="bold">PHASE 2  ·  ENRICH AND GROUP</text>
+<text x="1605" y="557" font-family="DejaVu Sans" font-size="18" fill="#d5e0d8">article features → event clusters</text>
+<polyline points="1643,504 1643,523" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1643,523 1633,508 1653,508" fill="#285a46"/>
+<polyline points="1643,577 1643,597" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1643,597 1633,582 1653,582" fill="#285a46"/>
+<rect x="1338" y="602" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="1338" y="602" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="1358" y="649" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">4  ·  BILINGUAL NER</text>
+<rect x="1833" y="619" width="99" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="1846" y="641" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">MODEL</text>
+<circle cx="1366" cy="687" r="4" fill="#285a46"/>
+<text x="1380" y="695" font-family="DejaVu Sans" font-size="21" fill="#34423b">Prefer the local fine-tuned Google MuRIL token</text>
+<text x="1380" y="722" font-family="DejaVu Sans" font-size="21" fill="#34423b">classifier; Babelscape WikiNeural is fallback.</text>
+<circle cx="1366" cy="752" r="4" fill="#285a46"/>
+<text x="1380" y="760" font-family="DejaVu Sans" font-size="21" fill="#34423b">Extract PERSON, ORGANIZATION, LOCATION,</text>
+<text x="1380" y="787" font-family="DejaVu Sans" font-size="21" fill="#34423b">EVENT and DATE entities.</text>
+<circle cx="1366" cy="817" r="4" fill="#285a46"/>
+<text x="1380" y="825" font-family="DejaVu Sans" font-size="21" fill="#34423b">Normalize Tamil forms, apply aliases and link</text>
+<text x="1380" y="852" font-family="DejaVu Sans" font-size="21" fill="#34423b">entity mentions across stories.</text>
+<rect x="695" y="602" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="695" y="602" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="715" y="649" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">5  ·  SEMANTIC EMBEDDINGS</text>
+<rect x="1190" y="619" width="99" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="1203" y="641" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">MODEL</text>
+<circle cx="723" cy="687" r="4" fill="#285a46"/>
+<text x="737" y="695" font-family="DejaVu Sans" font-size="21" fill="#34423b">intfloat/multilingual-e5-base creates normalized</text>
+<text x="737" y="722" font-family="DejaVu Sans" font-size="21" fill="#34423b">768-value vectors.</text>
+<circle cx="723" cy="752" r="4" fill="#285a46"/>
+<text x="737" y="760" font-family="DejaVu Sans" font-size="21" fill="#34423b">Represent headline + body; headline weight is</text>
+<text x="737" y="787" font-family="DejaVu Sans" font-size="21" fill="#34423b">about 0.65 and long bodies are chunked.</text>
+<circle cx="723" cy="817" r="4" fill="#285a46"/>
+<text x="737" y="825" font-family="DejaVu Sans" font-size="21" fill="#34423b">Store vector and model ID; re-embed when text or</text>
+<text x="737" y="852" font-family="DejaVu Sans" font-size="21" fill="#34423b">model changes.</text>
+<rect x="52" y="602" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="52" y="602" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="72" y="649" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">6  ·  EVENT CLUSTERING</text>
+<rect x="547" y="619" width="99" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="560" y="641" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">MODEL</text>
+<circle cx="80" cy="687" r="4" fill="#285a46"/>
+<text x="94" y="695" font-family="DejaVu Sans" font-size="21" fill="#34423b">DBSCAN groups normalized multilingual E5 vectors</text>
+<text x="94" y="722" font-family="DejaVu Sans" font-size="21" fill="#34423b">by cosine distance.</text>
+<circle cx="80" cy="752" r="4" fill="#285a46"/>
+<text x="94" y="760" font-family="DejaVu Sans" font-size="21" fill="#34423b">Publication-date guards and bounded typed-NER</text>
+<text x="94" y="787" font-family="DejaVu Sans" font-size="21" fill="#34423b">overlap corroborate matches.</text>
+<circle cx="80" cy="817" r="4" fill="#285a46"/>
+<text x="94" y="825" font-family="DejaVu Sans" font-size="21" fill="#34423b">Complete-link refinement splits transitive chains;</text>
+<text x="94" y="852" font-family="DejaVu Sans" font-size="21" fill="#34423b">noise stays a standalone story.</text>
+<polyline points="1335,752 1310,752" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1310,752 1325,742 1325,762" fill="#285a46"/>
+<polyline points="692,752 667,752" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="667,752 682,742 682,762" fill="#285a46"/>
+<rect x="52" y="932" width="1896" height="44" rx="7" fill="#172321" stroke="#172321" stroke-width="1"/>
+<text x="70" y="964" font-family="DejaVu Sans" font-size="25" fill="#fffefa" font-weight="bold">PHASE 3  ·  CLASSIFY AND SUMMARIZE</text>
+<text x="1542" y="961" font-family="DejaVu Sans" font-size="18" fill="#d5e0d8">event-ready, source-grounded content</text>
+<polyline points="357,908 357,927" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="357,927 347,912 367,912" fill="#285a46"/>
+<polyline points="357,981 357,1001" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="357,1001 347,986 367,986" fill="#285a46"/>
+<rect x="52" y="1006" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="52" y="1006" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="72" y="1053" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">7  ·  TOPIC CLASSIFICATION</text>
+<rect x="530" y="1023" width="116" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="543" y="1045" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">FEATURE</text>
+<circle cx="80" cy="1091" r="4" fill="#285a46"/>
+<text x="94" y="1099" font-family="DejaVu Sans" font-size="21" fill="#34423b">Selected supervised model: multilingual E5 +</text>
+<text x="94" y="1126" font-family="DejaVu Sans" font-size="21" fill="#34423b">Logistic Regression.</text>
+<circle cx="80" cy="1156" r="4" fill="#285a46"/>
+<text x="94" y="1164" font-family="DejaVu Sans" font-size="21" fill="#34423b">E5 + typed-NER fusion and fine-tuned MuRIL are</text>
+<text x="94" y="1191" font-family="DejaVu Sans" font-size="21" fill="#34423b">supported experiments.</text>
+<circle cx="80" cy="1221" r="4" fill="#285a46"/>
+<text x="94" y="1229" font-family="DejaVu Sans" font-size="21" fill="#34423b">Fallbacks: multilingual zero-shot, then bilingual</text>
+<text x="94" y="1256" font-family="DejaVu Sans" font-size="21" fill="#34423b">rules; event topic is member majority.</text>
+<rect x="695" y="1006" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="695" y="1006" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="715" y="1053" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">8  ·  ARTICLE SUMMARIES</text>
+<rect x="1190" y="1023" width="99" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="1203" y="1045" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">MODEL</text>
+<circle cx="723" cy="1091" r="4" fill="#285a46"/>
+<text x="737" y="1099" font-family="DejaVu Sans" font-size="21" fill="#34423b">Base model: csebuetnlp/mT5_multilingual_XLSum;</text>
+<text x="737" y="1126" font-family="DejaVu Sans" font-size="21" fill="#34423b">optional local LoRA fine-tune.</text>
+<circle cx="723" cy="1156" r="4" fill="#285a46"/>
+<text x="737" y="1164" font-family="DejaVu Sans" font-size="21" fill="#34423b">Generate English/Tamil bullets, check source</text>
+<text x="737" y="1191" font-family="DejaVu Sans" font-size="21" fill="#34423b">support/language, filter links and encoding noise.</text>
+<circle cx="723" cy="1221" r="4" fill="#285a46"/>
+<text x="737" y="1229" font-family="DejaVu Sans" font-size="21" fill="#34423b">If generation fails or is weakly grounded, use</text>
+<text x="737" y="1256" font-family="DejaVu Sans" font-size="21" fill="#34423b">extractive source sentences.</text>
+<rect x="1338" y="1006" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="1338" y="1006" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="1358" y="1053" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">9  ·  EVENT SUMMARY + EXPORT</text>
+<rect x="1833" y="1023" width="99" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="1846" y="1045" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">MODEL</text>
+<circle cx="1366" cy="1091" r="4" fill="#285a46"/>
+<text x="1380" y="1099" font-family="DejaVu Sans" font-size="21" fill="#34423b">Store article bullets by content/model hash;</text>
+<text x="1380" y="1126" font-family="DejaVu Sans" font-size="21" fill="#34423b">regenerate only when inputs change.</text>
+<circle cx="1366" cy="1156" r="4" fill="#285a46"/>
+<text x="1380" y="1164" font-family="DejaVu Sans" font-size="21" fill="#34423b">Merge stored same-language bullets into event</text>
+<text x="1380" y="1191" font-family="DejaVu Sans" font-size="21" fill="#34423b">summaries before page requests.</text>
+<circle cx="1366" cy="1221" r="4" fill="#285a46"/>
+<text x="1380" y="1229" font-family="DejaVu Sans" font-size="21" fill="#34423b">PostgreSQL remains the source of truth; enriched</text>
+<text x="1380" y="1256" font-family="DejaVu Sans" font-size="21" fill="#34423b">CSVs support inspection/export.</text>
+<polyline points="665,1156 690,1156" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="690,1156 675,1146 675,1166" fill="#285a46"/>
+<polyline points="1308,1156 1333,1156" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1333,1156 1318,1146 1318,1166" fill="#285a46"/>
+<rect x="52" y="1336" width="1896" height="44" rx="7" fill="#172321" stroke="#172321" stroke-width="1"/>
+<text x="70" y="1368" font-family="DejaVu Sans" font-size="25" fill="#fffefa" font-weight="bold">PHASE 4  ·  SERVE THE READER</text>
+<text x="1561" y="1365" font-family="DejaVu Sans" font-size="18" fill="#d5e0d8">stored event data → bilingual web UI</text>
+<polyline points="1643,1312 1643,1331" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1643,1331 1633,1316 1653,1316" fill="#285a46"/>
+<polyline points="1643,1385 1643,1405" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1643,1405 1633,1390 1653,1390" fill="#285a46"/>
+<rect x="1338" y="1410" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="1338" y="1410" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="1358" y="1457" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">10  ·  FASTAPI EVENT API</text>
+<rect x="1868" y="1427" width="64" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="1881" y="1449" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">APP</text>
+<circle cx="1366" cy="1495" r="4" fill="#285a46"/>
+<text x="1380" y="1503" font-family="DejaVu Sans" font-size="21" fill="#34423b">Reads PostgreSQL events, articles, images, topics,</text>
+<text x="1380" y="1530" font-family="DejaVu Sans" font-size="21" fill="#34423b">entities and stored summaries.</text>
+<circle cx="1366" cy="1560" r="4" fill="#285a46"/>
+<text x="1380" y="1568" font-family="DejaVu Sans" font-size="21" fill="#34423b">Serves event lists/details and article timelines;</text>
+<text x="1380" y="1595" font-family="DejaVu Sans" font-size="21" fill="#34423b">page views do not run summarization.</text>
+<circle cx="1366" cy="1625" r="4" fill="#285a46"/>
+<text x="1380" y="1633" font-family="DejaVu Sans" font-size="21" fill="#34423b">The reader refreshes event data from the API while</text>
+<text x="1380" y="1660" font-family="DejaVu Sans" font-size="21" fill="#34423b">the ingest pipeline runs separately.</text>
+<rect x="695" y="1410" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="695" y="1410" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="715" y="1457" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">11  ·  NEXT.JS WEB UI</text>
+<rect x="1225" y="1427" width="64" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="1238" y="1449" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">APP</text>
+<circle cx="723" cy="1495" r="4" fill="#285a46"/>
+<text x="737" y="1503" font-family="DejaVu Sans" font-size="21" fill="#34423b">English/Tamil topic feed, event cards, source links</text>
+<text x="737" y="1530" font-family="DejaVu Sans" font-size="21" fill="#34423b">and coverage timelines.</text>
+<circle cx="723" cy="1560" r="4" fill="#285a46"/>
+<text x="737" y="1568" font-family="DejaVu Sans" font-size="21" fill="#34423b">Search and date filters; dedicated breaking-news</text>
+<text x="737" y="1595" font-family="DejaVu Sans" font-size="21" fill="#34423b">section; event detail and entities.</text>
+<circle cx="723" cy="1625" r="4" fill="#285a46"/>
+<text x="737" y="1633" font-family="DejaVu Sans" font-size="21" fill="#34423b">Prioritize image + 3-or-more-point cards; move</text>
+<text x="737" y="1660" font-family="DejaVu Sans" font-size="21" fill="#34423b">image-less, short-summary cards down.</text>
+<rect x="52" y="1410" width="610" height="300" rx="13" fill="#fffefa" stroke="#285a46" stroke-width="3"/>
+<rect x="52" y="1410" width="610" height="10" rx="5" fill="#285a46"/>
+<text x="72" y="1457" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">12  ·  OPERATE AND DEPLOY</text>
+<rect x="582" y="1427" width="64" height="31" rx="15" fill="#e8f0ea" stroke="#285a46" stroke-width="1"/>
+<text x="595" y="1449" font-family="DejaVu Sans" font-size="18" fill="#285a46" font-weight="bold">APP</text>
+<circle cx="80" cy="1495" r="4" fill="#285a46"/>
+<text x="94" y="1503" font-family="DejaVu Sans" font-size="21" fill="#34423b">Run the RSS/enrichment daemon, FastAPI backend</text>
+<text x="94" y="1530" font-family="DejaVu Sans" font-size="21" fill="#34423b">and Next.js frontend as services.</text>
+<circle cx="80" cy="1560" r="4" fill="#285a46"/>
+<text x="94" y="1568" font-family="DejaVu Sans" font-size="21" fill="#34423b">Configure PostgreSQL, API base URL, model</text>
+<text x="94" y="1595" font-family="DejaVu Sans" font-size="21" fill="#34423b">settings and secrets in the environment.</text>
+<circle cx="80" cy="1625" r="4" fill="#285a46"/>
+<text x="94" y="1633" font-family="DejaVu Sans" font-size="21" fill="#34423b">Feed cycles refresh data; model training remains</text>
+<text x="94" y="1660" font-family="DejaVu Sans" font-size="21" fill="#34423b">an explicit offline job.</text>
+<polyline points="1335,1560 1310,1560" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1310,1560 1325,1550 1325,1570" fill="#285a46"/>
+<polyline points="692,1560 667,1560" fill="none" stroke="#285a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="667,1560 682,1550 682,1570" fill="#285a46"/>
+<rect x="52" y="1757" width="1896" height="358" rx="14" fill="#fff2d8" stroke="#a87518" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="76" y="1801" font-family="DejaVu Sans" font-size="25" fill="#172321" font-weight="bold">OFFLINE TRAINING AND EVALUATION  ·  OPTIONAL</text>
+<text x="76" y="1858" font-family="DejaVu Sans" font-size="25" fill="#a87518" font-weight="bold">NER · MuRIL</text>
+<circle cx="80" cy="1890" r="4" fill="#a87518"/>
+<text x="94" y="1898" font-family="DejaVu Sans" font-size="21" fill="#34423b">Fine-tune token classification from BIO annotations.</text>
+<circle cx="80" cy="1926" r="4" fill="#a87518"/>
+<text x="94" y="1934" font-family="DejaVu Sans" font-size="21" fill="#34423b">Track exact-span precision, recall, macro/micro F1</text>
+<text x="94" y="1960" font-family="DejaVu Sans" font-size="21" fill="#34423b">and token accuracy.</text>
+<circle cx="80" cy="1988" r="4" fill="#a87518"/>
+<text x="94" y="1996" font-family="DejaVu Sans" font-size="21" fill="#34423b">Auto-annotated labels are weak supervision, not</text>
+<text x="94" y="2022" font-family="DejaVu Sans" font-size="21" fill="#34423b">gold truth.</text>
+<text x="713" y="1858" font-family="DejaVu Sans" font-size="25" fill="#a87518" font-weight="bold">TOPICS · E5 + LR</text>
+<circle cx="717" cy="1890" r="4" fill="#a87518"/>
+<text x="731" y="1898" font-family="DejaVu Sans" font-size="21" fill="#34423b">Train from reviewed bilingual topic labels; compare</text>
+<text x="731" y="1924" font-family="DejaVu Sans" font-size="21" fill="#34423b">E5 and E5 + NER.</text>
+<circle cx="717" cy="1952" r="4" fill="#a87518"/>
+<text x="731" y="1960" font-family="DejaVu Sans" font-size="21" fill="#34423b">Use macro-F1 for model selection; also report</text>
+<text x="731" y="1986" font-family="DejaVu Sans" font-size="21" fill="#34423b">accuracy and language scores.</text>
+<circle cx="717" cy="2014" r="4" fill="#a87518"/>
+<text x="731" y="2022" font-family="DejaVu Sans" font-size="21" fill="#34423b">Current saved selection is E5-only; NER fusion</text>
+<text x="731" y="2048" font-family="DejaVu Sans" font-size="21" fill="#34423b">missed the gain threshold.</text>
+<text x="1350" y="1858" font-family="DejaVu Sans" font-size="25" fill="#a87518" font-weight="bold">SUMMARIES + CLUSTERS</text>
+<circle cx="1354" cy="1890" r="4" fill="#a87518"/>
+<text x="1368" y="1898" font-family="DejaVu Sans" font-size="21" fill="#34423b">Optional mT5 LoRA training uses reviewed</text>
+<text x="1368" y="1924" font-family="DejaVu Sans" font-size="21" fill="#34423b">English/Tamil bullets; record validation loss.</text>
+<circle cx="1354" cy="1952" r="4" fill="#a87518"/>
+<text x="1368" y="1960" font-family="DejaVu Sans" font-size="21" fill="#34423b">ROUGE-1/2/L and chrF need human reference</text>
+<text x="1368" y="1986" font-family="DejaVu Sans" font-size="21" fill="#34423b">summaries.</text>
+<circle cx="1354" cy="2014" r="4" fill="#a87518"/>
+<text x="1368" y="2022" font-family="DejaVu Sans" font-size="21" fill="#34423b">Clustering evaluation uses reviewed article pairs:</text>
+<text x="1368" y="2048" font-family="DejaVu Sans" font-size="21" fill="#34423b">accuracy, precision, recall and F1.</text>
+<text x="76" y="2151" font-family="DejaVu Sans" font-size="20" fill="#172321">SAVED SCORES  ·  Topics: E5 0.4806 vs E5+NER 0.4496 held-out macro F1  ·  NER MuRIL: 0.8815 macro F1 (weak labels)</text>
+<text x="76" y="2183" font-family="DejaVu Sans" font-size="20" fill="#172321">Clustering macro F1: Tamil 0.4499 / English 0.4315  ·  Summary and fallback scores: not measured  ·  Full comparisons: src/backend/docs/model_evaluation_and_comparison.md</text>
+</svg>

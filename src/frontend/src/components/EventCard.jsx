@@ -22,7 +22,9 @@ export default function EventCard({ event, lang = "en", filters = {} }) {
       <h3><Link href={"/events/" + event.id + query}>{event.title || (lang === "ta" ? "தலைப்பு இல்லை" : "Untitled event")}</Link></h3>
       {event.summary_bullets?.length ? (
         <ul className={styles.summaryBullets}>
-          {event.summary_bullets.map((bullet, index) => <li key={index}>{bullet}</li>)}
+          {event.summary_bullets.slice(0, 3).map((bullet, index) => (
+            <li key={index}><span className={styles.summaryBulletText}>{bullet}</span></li>
+          ))}
         </ul>
       ) : event.summary ? <p className={styles.summary}>{event.summary}</p> : null}
       <div className={styles.cardBottom}>

@@ -21,6 +21,21 @@ function newestArticleTime(event) {
   }, 0);
 }
 
+function eventDisplayPriority(event) {
+  const hasImage = Boolean(String(event.image_url || "").trim());
+  const summaryPointCount = Array.isArray(event.summary_bullets)
+    ? event.summary_bullets.filter((point) => String(point || "").trim()).length
+    : 0;
+  if (hasImage && summaryPointCount >= 3) return 0;
+  if (!hasImage && summaryPointCount < 3) return 2;
+  return 1;
+}
+
+function compareEventDisplayOrder(left, right) {
+  return eventDisplayPriority(left) - eventDisplayPriority(right)
+    || newestArticleTime(right) - newestArticleTime(left);
+}
+
 function isOtherTopic(topic, lang) {
   const normalized = String(topic || "").trim().toLocaleLowerCase(lang === "ta" ? "ta-IN" : "en-IN");
   return lang === "ta"
@@ -48,8 +63,11 @@ export default function Home({ searchParams }) {
   const initialFrom = query?.from || "";
   const initialTo = query?.to || "";
   const strings = copy[lang];
-  const [events, setEvents] = useState(() => getCachedEvents(lang) || []);
-  const [status, setStatus] = useState(() => getCachedEvents(lang) === null ? "loading" : "ready");
+  // Keep the first client render identical to the server render. The module
+  // cache is populated only in the browser and can otherwise cause hydration
+  // mismatches on reloads or client navigations.
+  const [events, setEvents] = useState([]);
+  const [status, setStatus] = useState("loading");
   const [searchText, setSearchText] = useState(initialSearch);
   const [dateFrom, setDateFrom] = useState(initialFrom);
   const [dateTo, setDateTo] = useState(initialTo);
@@ -179,7 +197,7 @@ export default function Home({ searchParams }) {
         source_count: sources.size || event.source_count,
         filter_article_count: matchingArticles.length,
       }];
-    }).sort((left, right) => newestArticleTime(right) - newestArticleTime(left));
+    }).sort(compareEventDisplayOrder);
   }, [topicScopedEvents, searchText, rangeStart, rangeEnd, dateIsFiltered, lang]);
 
   const topics = useMemo(() => {
@@ -191,14 +209,14 @@ export default function Home({ searchParams }) {
     return [...grouped.entries()]
       .map(([topic, topicEvents]) => [
         topic,
-        [...topicEvents].sort((left, right) => newestArticleTime(right) - newestArticleTime(left)),
+        [...topicEvents].sort(compareEventDisplayOrder),
       ])
       .sort((a, b) => compareTopics(a[0], b[0], lang));
   }, [filteredEvents, lang]);
 
   const breakingNewsEvents = useMemo(
     () => filteredEvents.filter((event) => event.breaking_news)
-      .sort((left, right) => newestArticleTime(right) - newestArticleTime(left)),
+      .sort(compareEventDisplayOrder),
     [filteredEvents],
   );
 
