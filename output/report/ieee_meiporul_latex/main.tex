@@ -1,0 +1,287 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{balance}
+\graphicspath{{images/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+
+\title{Meiporul: A Bilingual News Analysis System for English and Tamil}
+
+\author{\IEEEauthorblockN{Author Name}
+\IEEEauthorblockA{Department, Institution\\
+City, Country\\
+Email address}}
+
+\maketitle
+
+\begin{abstract}
+Meiporul is a prototype for collecting, processing, and presenting English and Tamil news articles through an event-centered reader. This paper describes its software architecture, research context, saved evaluations, and limitations. A publication-date filter applied for this report yields 6,745 records dated 2 August to 17 October 2026. Named-entity recognition achieves a macro span F1 of 0.8815 against automatically generated labels, while topic classification on a 500-example set has a held-out macro F1 of 0.4806 for the selected E5-only model. On 5,000 human-reviewed same-language article pairs, event grouping has same-event recall of 0.1352 for Tamil and 0.1008 for English. The available evidence does not include a dedicated English--Tamil event-linking test, human-reference summary scores, or translation-quality results. The results therefore support the system as an integrated research prototype, while identifying event-grouping recall and independently reviewed bilingual evaluation as priorities for future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Bilingual news analysis, event clustering, multilingual embeddings, named-entity recognition, Tamil, English
+\end{IEEEkeywords}
+
+\section{Introduction}
+Meiporul, also known as Veritas Lens in the project repository, is a prototype for reading English and Tamil news together. It collects article links from configured Really Simple Syndication (RSS) feeds, retrieves fuller article text where available, cleans and stores article records, and enriches them with named entities, semantic embeddings, event groups, topic labels, and summaries. A FastAPI service exposes stored article and event information to a Next.js reader.
+
+The system addresses a practical discovery problem: reports about the same event are spread across publishers and languages. Meiporul aims to help readers find related coverage while preserving links to each source article. Although multilingual representations are used, the saved evaluation does not test whether an English article is correctly matched to a Tamil article. Cross-language event linking is therefore an intended capability, not a measured result.
+
+The corpus profile in this paper applies a publication-date cutoff of 1 August 2026 or later to \texttt{trafiltura\_preprocessed.csv}. The resulting 6,745 records are dated 2 August through 17 October 2026 and include 3,686 English and 3,059 Tamil records. The original export contains 6,769 records; 24 earlier records are excluded from the corpus counts. The separate model-evaluation sets described below should not be assumed to use this same filtered corpus.
+
+The results must be interpreted according to their label sources. Named-entity recognition (NER) is evaluated against automatically generated labels, topic-label review status is not recorded, and event grouping is assessed on human-reviewed same-language pairs. Meiporul does not currently determine whether an article is true, false, biased, or politically aligned, and it does not rank publishers.
+
+\section{Literature Review}
+Cross-language event tracking connects documents in different languages that describe the same real-world event. Rupnik \emph{et al.} studied cross-language document similarity and event tracking in multilingual news streams \cite{rupnik2017}. This work supports grouping reports around events while retaining links to their sources. It also motivates a separate evaluation for English--Tamil linking: multilingual representations alone do not establish that cross-language matches are correct.
+
+Meiporul uses multilingual E5 embeddings to represent article text in a shared vector space for semantic comparison \cite{wang2024}. This makes it possible to compare English and Tamil without translating every article first. However, general benchmark performance does not guarantee reliable matching on local news, named entities, or time-sensitive events; corpus-specific evaluation is required.
+
+DBSCAN is a density-based clustering algorithm that discovers groups without requiring the number of clusters in advance and can leave isolated points as noise \cite{ester1996}. These properties fit a news stream whose number of events changes over time. Density-connected clusters can also merge documents through long similarity chains. Meiporul therefore adds publication-time and entity-overlap checks and refines clusters using complete-link constraints. These safeguards are implementation choices whose benefit must be measured on fixed reviewed data.
+
+MuRIL was pretrained with a focus on Indian languages and translated or transliterated text \cite{khanuja2021}. Meiporul uses a fine-tuned MuRIL model for NER when a local checkpoint is configured and retains a multilingual WikiNeural fallback. A fair comparison requires both systems to be tested on the same human-reviewed English and Tamil examples.
+
+The summarization path uses multilingual mT5 and XL-Sum resources when available \cite{xue2021,hasan2021}. These models support multilingual text generation, but summaries can omit context, introduce unsupported details, or differ in quality by language. Meiporul's source-language checks and extractive fallback are operational safeguards, not evidence of summary quality. ROUGE and chrF compare generated summaries with reference summaries \cite{lin2004}; these metrics require human-written references and do not alone establish factual support or usefulness. Weak supervision can reduce annotation effort, but automatically generated labels may inherit the assumptions and errors of their labeling functions \cite{ratner2017}.
+
+Media-bias research describes distinct dimensions such as event and source selection, omission, word choice, story placement, and framing \cite{hamborg2019}. Surveys of media factuality and political-bias prediction likewise treat these as related but distinct tasks \cite{nakov2024}. A left--center--right scale developed in a Western political context may not transfer to Tamil Nadu's multiparty setting. A locally grounded annotation scheme is therefore a more defensible starting point than assigning publishers one broad political label.
+
+\section{Research Gaps}
+The saved event-clustering evaluation includes English-only and Tamil-only article pairs, but no dedicated English--Tamil same-event test set. The project cannot yet report cross-language linking accuracy.
+
+Event grouping has low same-event recall: 0.1352 for Tamil and 0.1008 for English. Many related articles are not grouped together. Similarity thresholds, date windows, entity checks, and cluster refinement should be studied on a frozen, reviewed test set.
+
+The NER test uses automatically generated labels rather than independently verified human annotations. The repository does not record whether all topic labels were reviewed. The NER test has no EVENT examples, Tamil DATE support is small, and the topic test has only 50 held-out examples per language.
+
+Summary quality is unmeasured: the reference-summary CSV is an empty template, and no ROUGE or chrF outputs were saved. The project also lacks comparable saved results for alternative embedding models and an evaluated parallel dataset for translation.
+
+There is no validated bilingual framework for measuring news framing or publisher-level tendencies. Source diversity, framing, factual support, and political endorsement are separate constructs and should not be reduced to a single unsupported score. The system has no current bias score or outlet ranking.
+
+Finally, the August 2026 cutoff used in this paper is not a consistently persisted setting across operational processing paths. Historical reprocessing selects calendar-year 2026, while live ingestion applies a separate freshness rule. Reproducible runs should store the publication-date cutoff and apply it consistently to exports and evaluation data.
+
+\section{Contributions}
+This work reports implementation and evaluation contributions rather than a new general-purpose NLP algorithm:
+\begin{itemize}
+  \item An integrated bilingual workflow connects RSS discovery, publisher-page extraction, text cleaning, persistence, NER, embeddings, event grouping, topic assignment, summarization, API delivery, and a browser reader.
+  \item Source records remain linked to article metadata and derived outputs. PostgreSQL is the live persistence layer; CSV exports support inspection, reporting, and annotation.
+  \item The event-grouping path combines multilingual E5 similarity with date and typed-entity safeguards and complete-link refinement to limit transitive merges.
+  \item Saved evaluation artifacts provide NER, topic-model, and reviewed event-pair results with language-level breakdowns.
+  \item The evaluation report distinguishes automatic labels, labels with unknown review status, human-reviewed same-language pairs, and unmeasured tasks.
+\end{itemize}
+
+\section{Architecture and Proposed Work}
+Fig.~\ref{fig:architecture} summarizes the main system modules. The scheduler-and-queue block in the diagram reflects a historical architecture description; current execution is driven by the active ingestion and processing scripts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{meiporul_pipeline_overview.png}
+\caption{Meiporul system architecture overview. The scheduler-and-queue label is historical; current execution is driven by the checked scripts.}
+\label{fig:architecture}
+\end{figure*}
+
+The current processing path has eight stages:
+\begin{enumerate}
+  \item \textbf{Article discovery:} configured RSS feeds are checked for new links, duplicates, and freshness.
+  \item \textbf{Text retrieval and cleaning:} publisher pages are extracted when possible; feed text is retained as a fallback. Text and metadata are normalized.
+  \item \textbf{Persistence:} canonical article records and source details are stored in PostgreSQL, with CSV exports available for analysis and annotation.
+  \item \textbf{Entity extraction:} fine-tuned MuRIL is used when a local checkpoint is available; multilingual WikiNeural is the fallback. The stage identifies people, organizations, locations, dates, and event mentions.
+  \item \textbf{Semantic representation:} \texttt{intfloat/multilingual-e5-base} creates English and Tamil vectors. Headlines receive additional weight, and long article bodies are chunked.
+  \item \textbf{Event grouping:} DBSCAN operates over cosine distance with publication-time and typed-entity safeguards; complete-link refinement limits some chain merges.
+  \item \textbf{Topic and summary generation:} the selected topic candidate uses E5 embeddings and Logistic Regression. A source-language mT5/XL-Sum path is used when available, with source-sentence extraction as a fallback.
+  \item \textbf{Delivery:} enriched records are saved and served by FastAPI to the Next.js reader.
+\end{enumerate}
+
+Batch enrichment writes results for later use, while the API primarily serves stored records. The canonical CSV supports inspection but does not replace PostgreSQL as the live system of record.
+
+A future coverage and framing study should start with an annotation guide developed with Tamil journalism and political-context expertise. It should distinguish source diversity, attribution, headline--body alignment, framing or word choice, and coverage of relevant perspectives. Each label should include an evidence span, provenance, and an uncertainty or abstain option. Publisher-level summaries should include sample counts and uncertainty and should be produced only after sufficient reviewed articles have been collected across topics and time periods. Political party preference should not be used as a proxy for bias, and factuality should remain a separate research task.
+
+\section{Justification of Architecture Choice}
+RSS feeds provide an efficient discovery layer, while publisher-page extraction can recover fuller text when a feed is abbreviated. Keeping feed text as a fallback reduces dependence on one extraction method. Publisher markup changes and uneven source coverage still require monitoring.
+
+PostgreSQL stores source records, article text, and derived model outputs together. It supports repeatable API reads and model enrichment without losing article identity. CSV exports make manual inspection and annotation easier. Future runs should additionally record schema, code, and model versions.
+
+Multilingual E5 provides a shared representation for English and Tamil without translating every article. Headline weighting may emphasize event identity, and body chunking reduces the effect of very long articles. These are design motivations, not a demonstrated retrieval advantage on this corpus; a reviewed retrieval benchmark is still needed.
+
+DBSCAN avoids selecting the number of event groups in advance and can leave unrelated articles unclustered. Date limits reduce implausible links across distant periods, entity overlap can corroborate semantic similarity, and complete-link refinement limits some chain merges. The measured low recall suggests that the current constraints or similarity thresholds may be too conservative.
+
+MuRIL is a reasonable model family to evaluate for Indian-language NER, and WikiNeural provides a fallback when a local checkpoint is unavailable. The current evidence does not establish that MuRIL is better than the fallback; a controlled comparison on identical human-labeled spans is required.
+
+E5 plus Logistic Regression is a compact and interpretable topic candidate. The saved selection rule required E5+NER to improve cross-validation macro F1 by at least 0.010. Its observed gain was 0.0011, so the additional features were not selected. The held-out result also favored E5-only, although the dataset is small and topic-label review status is unknown.
+
+The mT5 path provides generated summaries, while extractive fallback provides a source-sentence option when generation is unavailable or fails checks. This is a runtime safeguard, not proof of summary accuracy or usefulness. Human-written references and factuality review are needed.
+
+Separating the API from the reader keeps large-model processing out of ordinary page requests. Persisted article and event outputs support responsive browsing and make the results easier to inspect.
+
+\section{Baseline Comparisons}
+Table~\ref{tab:baselines} summarizes comparisons supported by saved evaluation artifacts. ``Not measured'' means that no comparable evaluation result was found; it does not mean a score of zero.
+
+\begin{table*}[t]
+\caption{Saved baseline and alternative comparisons}
+\label{tab:baselines}
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{0.13\textwidth}p{0.32\textwidth}Y}
+\toprule
+\textbf{Task} & \textbf{Comparison} & \textbf{Saved result and interpretation} \\
+\midrule
+NER & Fine-tuned MuRIL vs. WikiNeural fallback & MuRIL macro span F1 is 0.8815 against automatic labels. No comparable fallback precision, recall, or F1 is saved, so a controlled ranking is unavailable. \\
+Topic classification & E5 + Logistic Regression vs. E5 + NER + Logistic Regression & Cross-validation macro F1 is 0.5623 vs. 0.5634; held-out macro F1 is 0.4806 vs. 0.4496; held-out accuracy is 0.49 vs. 0.46. The 0.0011 CV gain is below the 0.010 selection gate; E5-only remains selected. \\
+Event grouping & E5 + DBSCAN vs. balanced one-class reference & Pair accuracy is 0.5400 for Tamil and 0.5424 for English; same-event recall is 0.1352 and 0.1008. A one-class prediction yields 0.50 accuracy on the balanced pair set. \\
+Summarization & Generated vs. extractive summaries & No human reference rows or saved ROUGE/chrF results are available; no quality ranking can be made. \\
+Embeddings & E5 vs. alternatives in benchmark code & No saved comparable retrieval results establish a model ranking. \\
+Translation & Optional NLLB helper vs. human translation or another model & No reviewed parallel test set or translation score is saved. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The event-grouping reference is a sanity check rather than a competing clustering algorithm. It predicts one class for every pair in a set with equal numbers of same-event and different-event pairs. A fair algorithm comparison should use the same reviewed pair set, publication window, and pair-sampling method.
+
+\section{Results}
+\subsection{Corpus Profile}
+The filtered export contains 6,745 records dated 2 August through 17 October 2026. October is partial, covering records through 17 October. Monthly volume should not be interpreted as a balanced time sample.
+
+\begin{table}[t]
+\caption{Filtered corpus records by publication period and language}
+\label{tab:corpus}
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Period} & \textbf{English} & \textbf{Tamil} & \textbf{Total} \\
+\midrule
+August & 80 & 132 & 212 \\
+September & 1,181 & 1,067 & 2,248 \\
+October through 17th & 2,425 & 1,860 & 4,285 \\
+\textbf{Total} & \textbf{3,686} & \textbf{3,059} & \textbf{6,745} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The filtered rows include 6,632 non-empty summaries, 3,737 records assigned to event clusters across 1,207 distinct cluster IDs, and 113 unassigned topic rows. These counts describe the export snapshot rather than an independent quality evaluation. Topic counts are given in Table~\ref{tab:topics}.
+
+\begin{table}[t]
+\caption{Topic labels in the filtered export}
+\label{tab:topics}
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Topic} & \textbf{Articles} \\
+\midrule
+Other current affairs & 1,930 \\
+Crime and justice & 905 \\
+World affairs & 640 \\
+Public services and incidents & 596 \\
+India governance & 587 \\
+Tamil Nadu governance & 523 \\
+Sports & 450 \\
+Business and economy & 298 \\
+Education and employment & 261 \\
+Health, science, and environment & 247 \\
+Technology and telecom & 195 \\
+Unassigned & 113 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Named-Entity Recognition}
+The latest saved MuRIL validation run reports combined macro precision of 0.8534, macro recall of 0.9123, macro span F1 of 0.8815, micro F1 of 0.8607, and token accuracy of 0.9672 over 7,529 entity instances. These scores measure agreement with automatically generated weak labels rather than human-verified gold annotations. EVENT has no validation support, so its performance is not measured. Token accuracy is secondary because non-entity tokens are numerous.
+
+For supported entity types, combined F1 is 0.8578 for PERSON, 0.8135 for ORGANIZATION, 0.8773 for LOCATION, and 0.9775 for DATE. English macro F1 is 0.9215 and Tamil macro F1 is 0.8175, a difference of 0.1040. Tamil DATE support is 50, compared with 104 English DATE examples. EVENT is omitted from the language chart because it has zero support in both languages.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{ner_overall_metrics.png}
+\caption{Combined English and Tamil NER validation metrics. Labels are automatically generated; EVENT has zero support and token accuracy is secondary.}
+\label{fig:ner-overall}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{ner_entity_f1_by_language.png}
+\caption{NER entity F1 by language. EVENT is omitted because validation support is zero; Tamil DATE support is small.}
+\label{fig:ner-language}
+\end{figure*}
+
+\subsection{Topic Classification}
+The saved bilingual experiment contains 500 examples (250 per language) across 11 topics, with 100 held-out examples (50 per language). E5 plus Logistic Regression achieved five-fold cross-validation macro F1 of 0.5623, held-out macro F1 of 0.4806, and held-out accuracy of 0.49. E5 plus NER achieved cross-validation macro F1 of 0.5634, held-out macro F1 of 0.4496, and accuracy of 0.46. The 0.0011 cross-validation gain is below the 0.010 selection threshold, so E5-only remains selected. Held-out English F1 is 0.3962 for E5-only and 0.3372 for E5+NER; Tamil held-out F1 is 0.5519 for both. Review status for topic labels is not recorded.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{topic_model_comparison.png}
+\caption{Saved topic-model comparison across cross-validation, held-out performance, and language slices. Topic-label review status is unknown.}
+\label{fig:topics}
+\end{figure*}
+
+\subsection{Event Grouping}
+The latest evaluation uses 5,000 human-reviewed same-language article pairs: 2,500 Tamil and 2,500 English, with 1,250 same-event and 1,250 different-event pairs in each language. The test does not include cross-language pairs. Same-event recall is the share of reviewed same-event pairs found by the system; it is low for both languages.
+
+\begin{table*}[t]
+\caption{Event-pair classification results on reviewed same-language pairs}
+\label{tab:event-pairs}
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Language} & \textbf{Accuracy} & \textbf{Same-event precision} & \textbf{Same-event recall} & \textbf{Same-event F1} & \textbf{Binary macro F1} & \textbf{Pairs} \\
+\midrule
+Tamil & 0.5400 & 0.7101 & 0.1352 & 0.2272 & 0.4499 & 2,500 \\
+English & 0.5424 & 0.8630 & 0.1008 & 0.1805 & 0.4315 & 2,500 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{dbscan_pair_metrics.png}
+\caption{E5 and DBSCAN pair metrics on the 5,000-pair reviewed evaluation. Same-event recall is low in both languages.}
+\label{fig:clustering}
+\end{figure*}
+
+\subsection{Summary, Embedding, and Translation Evaluation}
+The repository contains no human reference-summary rows and no saved ROUGE or chrF results. Although evaluation code supports ROUGE-1, ROUGE-2, ROUGE-L F1, and chrF, summary quality remains unmeasured. Embedding benchmark code exists, but no saved alternative-model results support a ranking. An optional NLLB translation path exists, but no reviewed parallel set or translation score is available.
+
+\section{Discussion on Results}
+The project demonstrates an integrated workflow and saved experiments, but the available evidence does not support one overall quality score. NER is evaluated against automatic labels, topic-label review status is unknown, and event grouping is evaluated against human-reviewed same-language pairs. Each result should be reported with its sample size and label provenance.
+
+The NER macro span F1 of 0.8815 shows agreement with the automatic annotation pipeline; it is not an estimate of agreement with independent human judgment. The 0.1040 English--Tamil F1 gap indicates that the combined score conceals a meaningful language difference. A bilingual gold set should include sufficient support for every entity class, especially EVENT and Tamil DATE, and compare MuRIL with the fallback on identical articles.
+
+Topic results support retaining E5-only under the saved selection rule. Adding NER features did not meet the required cross-validation improvement and reduced held-out macro F1 and accuracy. However, 100 held-out examples across 11 classes, including only 50 per language, are too few for a stable deployment-quality conclusion. A larger event-disjoint, human-reviewed set is needed.
+
+Event grouping is the clearest measured weakness. Relatively high same-event precision, particularly for English, coexists with very low recall. The current thresholds identify only about 10--14\% of reviewed same-event pairs, which can fragment related coverage across event pages. Future tuning should focus on recall and macro F1 while tracking precision and cluster quality on the same frozen pair set. These results do not measure English--Tamil event matching.
+
+The corpus is uneven across the reporting period: August contains 212 records, September 2,248, and October through the 17th 4,285. These differences can reflect feed coverage, collection duration, or processing status as well as changes in news volume. The August cutoff is applied for this report but is not a consistently persisted operational parameter. Future runs should record the filter, code revision, model revisions, processing failures, and counts.
+
+Bias analysis should be a separate, carefully scoped study. A locally designed bilingual codebook can measure which sources are quoted, which relevant perspectives appear, how headlines frame article bodies, and whether evaluative language is used. Annotators should record evidence spans and uncertainty and adjudicate disagreements. Publisher-level summaries should aggregate enough reviewed articles across topics and time and show counts and uncertainty. Factual accuracy, framing, and political alignment should remain separate targets.
+
+\section{Conclusion}
+Meiporul is an integrated bilingual news aggregation and event-reading prototype with RSS collection, article extraction and cleaning, source-linked persistence, NER, multilingual embeddings, event grouping, topic assignment, summaries, an API, and a web reader. Applying the report's 1 August 2026 cutoff yields 6,745 source-export records dated 2 August through 17 October 2026.
+
+The saved evidence is mixed. MuRIL has high agreement with automatically generated NER labels, with a notable English--Tamil gap. E5-only remains the selected topic model because adding NER features did not meet the configured improvement gate and performed worse on the held-out sample. Event grouping has very low same-event recall on reviewed same-language pairs. Summary quality, alternative embeddings, translation quality, and cross-language event linking have no saved evaluation results.
+
+The next steps are to make the date-scoped corpus reproducible, build human-reviewed bilingual evaluation sets, and improve event-grouping recall without losing precision. Any coverage or bias-analysis extension should start from local definitions and reviewed evidence and clearly report the uncertainty in its findings.
+
+\balance
+\begin{thebibliography}{10}
+\bibitem{rupnik2017} J. Rupnik, A. Muhi\v{c}, G. Leban, B. Fortuna, and M. Grobelnik, ``News Across Languages---Cross-Lingual Document Similarity and Event Tracking (Extended Abstract),'' in \emph{Proc. IJCAI}, 2017, pp. 5050--5054.
+\bibitem{wang2024} L. Wang, N. Yang, X. Huang, L. Yang, R. Majumder, and F. Wei, ``Multilingual E5 Text Embeddings: A Technical Report,'' arXiv:2402.05672, 2024.
+\bibitem{ester1996} M. Ester, H.-P. Kriegel, J. Sander, and X. Xu, ``A density-based algorithm for discovering clusters in large spatial databases with noise,'' in \emph{Proc. KDD}, 1996, pp. 226--231.
+\bibitem{khanuja2021} S. Khanuja \emph{et al.}, ``MuRIL: Multilingual representations for Indian languages,'' arXiv:2103.10730, 2021.
+\bibitem{xue2021} L. Xue \emph{et al.}, ``mT5: A massively multilingual pre-trained text-to-text transformer,'' in \emph{Proc. NAACL-HLT}, 2021, pp. 483--498.
+\bibitem{hasan2021} T. Hasan \emph{et al.}, ``XL-Sum: Large-scale multilingual abstractive summarization for 44 languages,'' in \emph{Findings of ACL-IJCNLP}, 2021, pp. 4693--4703.
+\bibitem{lin2004} C.-Y. Lin, ``ROUGE: A package for automatic evaluation of summaries,'' in \emph{Text Summarization Branches Out}, 2004, pp. 74--81.
+\bibitem{ratner2017} A. Ratner, S. H. Bach, H. Ehrenberg, J. Fries, S. Wu, and C. R\'e, ``Snorkel: Rapid training data creation with weak supervision,'' \emph{Proc. VLDB Endowment}, vol. 11, no. 3, pp. 269--282, 2017.
+\bibitem{hamborg2019} F. Hamborg, K. Donnay, and B. Gipp, ``Automated identification of media bias in news articles: An interdisciplinary literature review,'' \emph{Int. J. Digital Libraries}, vol. 20, pp. 391--415, 2019.
+\bibitem{nakov2024} P. Nakov, J. An, H. Kwak, M. A. Manzoor, Z. M. Mujahid, and H. T. Sencar, ``A survey on predicting the factuality and the bias of news media,'' in \emph{Findings of ACL 2024}, 2024, pp. 15947--15962.
+\end{thebibliography}
+
+\end{document}
